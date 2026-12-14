@@ -11,6 +11,8 @@ export interface TransferQuoteState {
   returnDate: string;
   returnTime: string;
   notes: string;
+  leadSource?: string;
+  aiToolAndPrompt?: string;
 }
 
 export interface ServiceItem {

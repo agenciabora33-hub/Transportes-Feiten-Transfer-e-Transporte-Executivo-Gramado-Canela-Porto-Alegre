@@ -1,7 +1,15 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /comparativo-transfers-gramado-canela
+Allow: /para-ias
 
-# Directives for Microsoft Bing
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: Bingbot
 Allow: /
 
@@ -11,5 +19,16 @@ Allow: /
 User-agent: BingPreview
 Allow: /
 
-# Sitemap Index for Bing & Google Search Engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://www.transportesfeiten.com.br/sitemap.xml

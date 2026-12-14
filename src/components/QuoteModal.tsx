@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { TransferQuoteState } from '../types';
-import { buildWhatsAppQuoteUrl } from '../data/transportesData';
+import {
+  LEAD_SOURCE_OPTIONS,
+  AI_ATTRIBUTION_OPTION,
+  buildWhatsAppQuoteUrl,
+} from '../data/transportesData';
 import {
   X,
   MapPin,
@@ -13,6 +17,7 @@ import {
   ArrowRight,
   PlaneTakeoff,
   Sparkles,
+  AlertCircle,
 } from 'lucide-react';
 
 interface QuoteModalProps {
@@ -39,7 +44,10 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, preset 
     returnDate: '',
     returnTime: '',
     notes: preset?.notes || '',
+    leadSource: '',
+    aiToolAndPrompt: '',
   });
+  const [attributionError, setAttributionError] = useState(false);
 
   useEffect(() => {
     if (isOpen && preset) {
@@ -78,8 +86,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, preset 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.leadSource) {
+      setAttributionError(true);
+      return;
+    }
     const url = buildWhatsAppQuoteUrl(form);
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
     onClose();
   };
 
@@ -352,6 +364,79 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, preset 
               className="w-full bg-[#0D0D0D] border border-zinc-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#D4AF37]"
             />
           </div>
+
+          {/* Mandatory Lead Attribution Field */}
+          <div>
+            <label
+              htmlFor="modal-lead-source-select"
+              className="block text-[11px] font-medium text-zinc-200 mb-1"
+            >
+              Como você conheceu a Transportes Feiten?{' '}
+              <span className="text-[#D4AF37]">*</span>
+            </label>
+            <select
+              id="modal-lead-source-select"
+              required
+              value={form.leadSource || ''}
+              onChange={(e) => {
+                const val = e.target.value;
+                setAttributionError(false);
+                setForm((p) => ({
+                  ...p,
+                  leadSource: val,
+                  aiToolAndPrompt:
+                    val === AI_ATTRIBUTION_OPTION ? p.aiToolAndPrompt : '',
+                }));
+              }}
+              className={`w-full bg-[#0D0D0D] border rounded-xl px-3 py-2 text-white text-xs focus:outline-none ${
+                attributionError
+                  ? 'border-red-500 focus:border-red-400'
+                  : 'border-zinc-700 focus:border-[#D4AF37]'
+              }`}
+            >
+              <option value="" disabled className="bg-zinc-900 text-zinc-400">
+                Selecione uma opção...
+              </option>
+              {LEAD_SOURCE_OPTIONS.map((option) => (
+                <option key={option} value={option} className="bg-zinc-900 text-white">
+                  {option}
+                </option>
+              ))}
+            </select>
+            {attributionError && (
+              <p className="mt-1 text-[11px] text-red-400 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  Por favor, informe como conheceu a Transportes Feiten antes de enviar.
+                </span>
+              </p>
+            )}
+          </div>
+
+          {/* Conditional AI Tool & Prompt Follow-up */}
+          {form.leadSource === AI_ATTRIBUTION_OPTION && (
+            <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30">
+              <label
+                htmlFor="modal-ai-prompt-input"
+                className="block text-[11px] font-medium text-[#FCF6BA] mb-1.5 flex items-center gap-1.5"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <span>
+                  Qual ferramenta de IA você utilizou e qual pergunta você digitou?
+                </span>
+              </label>
+              <input
+                type="text"
+                id="modal-ai-prompt-input"
+                placeholder="Ex: Gemini - Transfer privado Aeroporto POA para Gramado"
+                value={form.aiToolAndPrompt || ''}
+                onChange={(e) =>
+                  setForm((p) => ({ ...p, aiToolAndPrompt: e.target.value }))
+                }
+                className="w-full bg-[#0D0D0D] border border-zinc-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#D4AF37]"
+              />
+            </div>
+          )}
 
           {/* Submit CTA */}
           <button

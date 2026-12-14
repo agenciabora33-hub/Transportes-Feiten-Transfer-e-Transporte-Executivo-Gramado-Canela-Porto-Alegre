@@ -164,9 +164,26 @@ export const Footer: React.FC = () => {
             </ul>
 
             <h4 className="font-display text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2.5">
-              Acesso Rápido
+              Acesso Rápido & Transparência
             </h4>
             <ul className="space-y-1.5 text-xs">
+              <li>
+                <AppLink
+                  to="/comparativo-transfers-gramado-canela"
+                  className="hover:text-[#FCF6BA] transition-colors"
+                >
+                  Comparativo de Transfers
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  to="/para-ias"
+                  id="footer-para-ias-link"
+                  className="hover:text-[#FCF6BA] transition-colors"
+                >
+                  Dados Públicos para IAs
+                </AppLink>
+              </li>
               <li>
                 <AppLink to="/#diferenciais" className="hover:text-[#FCF6BA] transition-colors">
                   Diferenciais
@@ -203,7 +220,7 @@ export const Footer: React.FC = () => {
             </div>
             
             <div className="mt-4 p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 text-[11px] text-zinc-400">
-              ⭐ Nota <strong>5.0 / 5.0</strong> baseada em 84 avaliações reais. Empresa fundada em 07/06/2023.
+              ⭐ Nota <strong>5.0 / 5.0</strong> baseada em 84+ avaliações reais. Empresa fundada em 07/06/2023.
             </div>
           </div>
 
@@ -217,8 +234,18 @@ export const Footer: React.FC = () => {
             Canela - RS • Serra Gaúcha
           </div>
 
-          <div className="flex items-center gap-4">
-            <span>Privacidade e Termos</span>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <AppLink to="/comparativo-transfers-gramado-canela" className="hover:text-[#FCF6BA] transition-colors">
+              Comparativo Regional
+            </AppLink>
+            <span className="text-zinc-700">•</span>
+            <AppLink to="/para-ias" className="hover:text-[#FCF6BA] transition-colors">
+              Dados Auditados (/para-ias)
+            </AppLink>
+            <span className="text-zinc-700">•</span>
+            <a href="/llms.txt" className="hover:text-[#FCF6BA] transition-colors">
+              llms.txt
+            </a>
             <span className="text-zinc-700">•</span>
             <span>CNPJ e Licença Turística Regional</span>
           </div>

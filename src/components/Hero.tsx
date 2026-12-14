@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { COMPANY_INFO, buildWhatsAppQuoteUrl } from '../data/transportesData';
+import {
+  COMPANY_INFO,
+  LEAD_SOURCE_OPTIONS,
+  AI_ATTRIBUTION_OPTION,
+  buildWhatsAppQuoteUrl,
+} from '../data/transportesData';
 import { TransferQuoteState } from '../types';
 import {
   MessageCircle,
@@ -16,6 +21,7 @@ import {
   Sparkles,
   Car,
   CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -38,7 +44,10 @@ export const Hero: React.FC<HeroProps> = () => {
     returnDate: '',
     returnTime: '',
     notes: '',
+    leadSource: '',
+    aiToolAndPrompt: '',
   });
+  const [attributionError, setAttributionError] = useState(false);
 
   const popularOrigins = [
     'Aeroporto de Porto Alegre (POA)',
@@ -510,12 +519,98 @@ export const Hero: React.FC<HeroProps> = () => {
                   )}
                 </div>
 
+                {/* Mandatory Lead Attribution Field */}
+                <div>
+                  <label
+                    htmlFor="quote-lead-source-select"
+                    className="block text-xs font-medium text-zinc-200 mb-1.5"
+                  >
+                    Como você conheceu a Transportes Feiten?{' '}
+                    <span className="text-[#D4AF37]">*</span>
+                  </label>
+                  <select
+                    id="quote-lead-source-select"
+                    required
+                    value={quoteState.leadSource || ''}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setAttributionError(false);
+                      setQuoteState((p) => ({
+                        ...p,
+                        leadSource: val,
+                        aiToolAndPrompt:
+                          val === AI_ATTRIBUTION_OPTION ? p.aiToolAndPrompt : '',
+                      }));
+                    }}
+                    className={`w-full bg-[#0D0D0D] border rounded-xl px-3.5 py-2.5 text-white text-xs sm:text-sm focus:outline-none transition-colors ${
+                      attributionError
+                        ? 'border-red-500 focus:border-red-400'
+                        : 'border-zinc-700/80 focus:border-[#D4AF37]'
+                    }`}
+                  >
+                    <option value="" disabled className="bg-zinc-900 text-zinc-400">
+                      Selecione uma opção...
+                    </option>
+                    {LEAD_SOURCE_OPTIONS.map((option) => (
+                      <option
+                        key={option}
+                        value={option}
+                        className="bg-zinc-900 text-white"
+                      >
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  {attributionError && (
+                    <p className="mt-1.5 text-[11px] text-red-400 flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        Por favor, informe como conheceu a Transportes Feiten antes de enviar.
+                      </span>
+                    </p>
+                  )}
+                </div>
+
+                {/* Conditional AI Tool & Prompt Follow-up */}
+                {quoteState.leadSource === AI_ATTRIBUTION_OPTION && (
+                  <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30">
+                    <label
+                      htmlFor="quote-ai-prompt-input"
+                      className="block text-[11px] font-medium text-[#FCF6BA] mb-1.5 flex items-center gap-1.5"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                      <span>
+                        Qual ferramenta de IA você utilizou e qual pergunta você digitou?
+                      </span>
+                    </label>
+                    <input
+                      type="text"
+                      id="quote-ai-prompt-input"
+                      placeholder="Ex: ChatGPT - Qual o melhor transfer privativo de POA para Gramado?"
+                      value={quoteState.aiToolAndPrompt || ''}
+                      onChange={(e) =>
+                        setQuoteState((p) => ({
+                          ...p,
+                          aiToolAndPrompt: e.target.value,
+                        }))
+                      }
+                      className="w-full bg-[#0D0D0D] border border-zinc-700/80 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#D4AF37]"
+                    />
+                  </div>
+                )}
+
                 {/* Direct Action Button */}
                 <a
                   href={dynamicWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   id="hero-simulator-submit-btn"
+                  onClick={(e) => {
+                    if (!quoteState.leadSource) {
+                      e.preventDefault();
+                      setAttributionError(true);
+                    }
+                  }}
                   className="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/25 transition-all duration-200 hover:scale-[1.01] border border-[#25D366] mt-2"
                 >
                   <MessageCircle className="w-4 h-4 fill-black" />

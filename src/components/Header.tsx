@@ -45,6 +45,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
     { label: 'Fotos', href: '/#galeria' },
     { label: 'Serviços', href: '/#servicos' },
     { label: 'Rotas & Mapa', href: '/#cobertura' },
+    { label: 'Comparativo', href: '/comparativo-transfers-gramado-canela' },
+    { label: 'Para IAs', href: '/para-ias' },
     { label: 'Avaliações', href: '/#avaliacoes' },
     { label: 'Dúvidas (FAQ)', href: '/#faq' },
     { label: 'Contato', href: '/#contato' },

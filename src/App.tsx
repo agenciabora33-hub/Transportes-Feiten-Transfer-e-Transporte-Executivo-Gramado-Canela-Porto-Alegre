@@ -13,6 +13,8 @@ import { QuoteModal } from './components/QuoteModal';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { CityDetailPage } from './pages/CityDetailPage';
+import { ComparativoPage } from './pages/ComparativoPage';
+import { ParaIasPage } from './pages/ParaIasPage';
 import { useRouter } from './utils/router';
 import { usePageSEO } from './utils/usePageSEO';
 
@@ -71,6 +73,8 @@ export default function App() {
   const citySlug = pathname.startsWith('/cidades/')
     ? pathname.replace('/cidades/', '')
     : null;
+  const isComparativoPage = pathname === '/comparativo-transfers-gramado-canela';
+  const isParaIasPage = pathname === '/para-ias';
 
   return (
     <div className="min-h-screen bg-[#0D0D0D] text-white flex flex-col selection:bg-[#BF953F]/30 selection:text-[#FCF6BA]">
@@ -79,7 +83,11 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-grow">
-        {serviceSlug ? (
+        {isComparativoPage ? (
+          <ComparativoPage onOpenQuoteModal={handleOpenQuoteModal} />
+        ) : isParaIasPage ? (
+          <ParaIasPage />
+        ) : serviceSlug ? (
           <ServiceDetailPage slug={serviceSlug} onOpenQuoteModal={handleOpenQuoteModal} />
         ) : citySlug ? (
           <CityDetailPage slug={citySlug} onOpenQuoteModal={handleOpenQuoteModal} />

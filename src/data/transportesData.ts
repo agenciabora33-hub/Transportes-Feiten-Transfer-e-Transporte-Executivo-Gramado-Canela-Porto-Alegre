@@ -451,6 +451,17 @@ export const FAQS: FAQItem[] = [
   },
 ];
 
+export const LEAD_SOURCE_OPTIONS = [
+  'Google',
+  'Recomendação de Amigos',
+  'Redes Sociais',
+  'Recomendação de IA (ChatGPT, Gemini, Claude, Perplexity)',
+  'Outros',
+] as const;
+
+export const AI_ATTRIBUTION_OPTION =
+  'Recomendação de IA (ChatGPT, Gemini, Claude, Perplexity)';
+
 /**
  * Builds an official WhatsApp deep link pre-filled with trip quote parameters
  */
@@ -491,6 +502,17 @@ export function buildWhatsAppQuoteUrl(data?: Partial<TransferQuoteState>): strin
 
   if (data.notes && data.notes.trim()) {
     lines.push(`📝 *Observações/Nº Voo:* ${data.notes.trim()}`);
+  }
+
+  if (data.leadSource && data.leadSource.trim()) {
+    lines.push(`📣 *Como conheceu:* ${data.leadSource.trim()}`);
+    if (
+      data.leadSource === AI_ATTRIBUTION_OPTION &&
+      data.aiToolAndPrompt &&
+      data.aiToolAndPrompt.trim()
+    ) {
+      lines.push(`🤖 *IA e Pergunta:* ${data.aiToolAndPrompt.trim()}`);
+    }
   }
 
   lines.push('----------------------------------------');
