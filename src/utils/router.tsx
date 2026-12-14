@@ -17,9 +17,16 @@ function normalizePath(path: string): string {
   return clean.endsWith('/') ? clean.slice(0, -1) : clean;
 }
 
-export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const RouterProvider: React.FC<{
+  children: React.ReactNode;
+  initialPath?: string;
+}> = ({ children, initialPath }) => {
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    initialPath
+      ? normalizePath(initialPath)
+      : typeof window !== 'undefined'
+        ? normalizePath(window.location.pathname)
+        : '/'
   );
 
   useEffect(() => {

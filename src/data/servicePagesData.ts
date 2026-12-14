@@ -4,60 +4,102 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
   {
     id: 'transfer-aeroporto',
     slug: 'transfer-aeroporto',
-    seoTitle: 'Transfer Aeroporto POA e Caxias (CXJ) para Gramado | Transportes Feiten',
+    seoTitle: 'Transfer Aeroporto POA e CXJ para Gramado e Canela | Feiten',
     seoDescription:
-      'Transfer privativo do Aeroporto de Porto Alegre (POA) e Caxias do Sul (CXJ) até Gramado e Canela. Rastreamento de voo, recepção VIP e cadeirinha infantil grátis.',
+      'Transfer privativo dos aeroportos de Porto Alegre (POA) e Caxias (CXJ) para Gramado e Canela. Rastreamento de voo, sem taxa por atraso e cadeirinha grátis.',
     h1: 'Transfer Privativo de Aeroportos para Gramado e Canela',
     eyebrow: 'Aeroporto Salgado Filho (POA) & Hugo Cantergiani (CXJ)',
-    lead: 'Desembarque sem filas, sem espera por ônibus e sem estresse com malas. Nosso motorista aguarda você no portão com placa nominal e leva sua família direto ao hotel na Serra Gaúcha.',
+    lead: 'Desembarque sem filas, sem esperar outros passageiros e sem estresse com bagagens. Nosso motorista aguarda você no saguão com placa nominal e leva sua família direto ao hotel na Serra Gaúcha.',
     searchIntents: [
-      'Quanto tempo leva do Aeroporto de Porto Alegre para Gramado',
-      'Transfer privativo POA Gramado com cadeirinha de bebê',
-      'Como ir do Aeroporto de Caxias do Sul para Gramado e Canela',
-      'Transfer executivo 24h com monitoramento de voo',
+      'Transfer privativo Aeroporto Porto Alegre (POA) para Gramado e Canela',
+      'Transfer Aeroporto Caxias do Sul (CXJ) para Região das Hortênsias',
+      'Transfer executivo com cadeirinha de bebê e assento booster grátis',
+      'Recepção aeroportuária 24h com monitoramento de voo em tempo real',
     ],
     overviewParagraphs: [
-      'A chegada à Serra Gaúcha define o clima de toda a viagem. No modelo de transfer privativo da Transportes Feiten, você não precisa dividir van com desconhecidos nem aguardar dezenas de passageiros embarcarem em outros hotéis antes do seu destino.',
-      'Monitoramos seu voo em tempo real pelo código da companhia aérea. Se houver atraso ou adiantamento na decolagem ou no pouso em Porto Alegre (POA) ou Caxias do Sul (CXJ), nossa equipe ajusta o horário automaticamente sem cobrar taxa extra de espera.',
-      'Subimos a serra pelas rodovias mais seguras e cênicas (Rota Romântica via ERS-115 ou ERS-020), com veículos modernos climatizados, espaço generoso para malas e cadeirinhas infantis higienizadas instaladas previamente.',
+      'O serviço de Transfer Aeroporto da Transportes Feiten consiste no transporte executivo 100% privativo porta a porta entre os aeroportos de Porto Alegre (Salgado Filho — POA) e Caxias do Sul (Hugo Cantergiani — CXJ) e o seu endereço de hospedagem na Serra Gaúcha. Ao contrário de traslados coletivos em ônibus ou vans compartilhadas, você nunca divide o carro com estranhos nem perde tempo aguardando outros voos ou paradas em diversos hotéis.',
+      'Assim que você informa o código do seu voo na reserva, acompanhamos decolagem e pouso em tempo real. Caso ocorra atraso ou antecipação da companhia aérea, nossa equipe adapta o horário de recepção automaticamente, sem cobrar qualquer taxa adicional de espera.',
+      'A subida da serra é conduzida por motoristas locais experientes pelas rodovias pavimentadas mais adequadas ao horário (como ERS-115, Rota Romântica pela RS-235 ou ERS-020), em veículos executivos climatizados com Seguro Total APP de passageiros e equipamentos infantis higienizados a vapor.',
     ],
+    transferModalities: [
+      {
+        title: 'Transfer de Chegada (Desembarque VIP)',
+        description:
+          'Recepção nominal no saguão do aeroporto POA ou CXJ após a retirada das bagagens, com auxílio imediato até o veículo exclusivo.',
+      },
+      {
+        title: 'Transfer de Partida (Retorno ao Aeroporto)',
+        description:
+          'Embarque pontual na recepção do seu hotel, pousada ou imóvel em Gramado, Canela ou região, com margem calculada para check-in e despacho.',
+      },
+      {
+        title: 'Pacote Ida e Volta Programada',
+        description:
+          'Logística unificada de chegada e retorno em uma única cotação fixa, garantindo o mesmo padrão executivo nos dois trechos da viagem.',
+      },
+      {
+        title: 'Voos de Madrugada (Agendamento 24h)',
+        description:
+          'Atendimento comercial diário das 05:00 às 23:00 e operação aeroportuária 24h mediante reserva prévia para chegadas e partidas fora do horário padrão.',
+      },
+    ],
+    confirmedRegionsSummary:
+      'Conectamos os aeroportos de Porto Alegre (POA) e Caxias do Sul (CXJ) diretamente para Canela (sede), Gramado, Nova Petrópolis, Bento Gonçalves, Garibaldi, Carlos Barbosa, Farroupilha, Antônio Prado e Cambará do Sul.',
+    quoteStepsSummary:
+      'Para solicitar sua cotação fixa sob medida, informe origem (aeroporto POA ou CXJ), cidade/hotel de destino, data, horário previsto do voo, número de passageiros, quantidade de malas e se precisará de bebê-conforto, cadeirinha ou booster pelo simulador do site ou WhatsApp (54) 99940-6972.',
     howItWorks: [
       {
         step: '01',
-        title: 'Reserva com Dados do Voo',
-        detail: 'Informe número do voo, data, quantidade de passageiros, malas e se necessita de cadeirinha infantil.',
+        title: 'Solicitação de Cotação Fixa',
+        detail:
+          'Envie trajeto, número do voo, data, quantidade de pessoas, malas e necessidade de cadeirinha infantil pelo WhatsApp ou simulador.',
       },
       {
         step: '02',
-        title: 'Contato Direto do Motorista',
-        detail: 'Antes do embarque, enviamos o nome do condutor executivo e contato direto via WhatsApp.',
+        title: 'Confirmação e Dados do Condutor',
+        detail:
+          'Após o agendamento, enviamos o contato direto do motorista executivo via WhatsApp antes mesmo do seu embarque aéreo.',
       },
       {
         step: '03',
-        title: 'Recepção no Desembarque',
-        detail: 'Ao retirar as bagagens, nosso motorista aguarda no saguão com placa de identificação e auxilia com as malas.',
+        title: 'Recepção com Placa no Desembarque',
+        detail:
+          'Monitoramos seu voo em tempo real e aguardamos no saguão do aeroporto POA ou CXJ logo após a saída das esteiras de bagagem.',
       },
       {
         step: '04',
-        title: 'Trajeto Direto ao Hotel',
-        detail: 'Viagem 100% privativa direto à porta do seu hotel, pousada ou apartamento em Gramado, Canela ou região.',
+        title: 'Viagem Direta Até a Hospedagem',
+        detail:
+          'Deslocamento 100% privativo direto até a porta do seu hotel, pousada, resort ou apartamento na Serra Gaúcha.',
       },
     ],
     includedFeatures: [
-      'Monitoramento online do voo em tempo real',
-      'Recepção nominal no saguão de desembarque',
-      'Bebê-conforto, cadeirinha ou booster sem custo extra',
-      'Veículo 100% exclusivo para seu grupo (não compartilhado)',
-      'Água mineral e carregadores USB a bordo',
-      'Seguro total de passageiros (APP) e condução defensiva',
+      'Monitoramento online do voo em tempo real sem taxa por atraso',
+      'Recepção nominal no saguão de desembarque (POA e CXJ)',
+      'Bebê-conforto, cadeirinha ou booster higienizados a vapor grátis',
+      'Veículo 100% privativo (nunca compartilhado com estranhos)',
+      'Água mineral cortesia e carregadores USB a bordo',
+      'Seguro Total APP de passageiros e motoristas guias locais',
     ],
     idealFor: [
-      'Famílias com crianças pequenas e carrinhos de bebê',
-      'Casais em lua de mel ou viagens românticas',
-      'Executivos e palestrantes com agenda pontual',
-      'Grupos de até 6 pessoas com várias malas grandes',
+      'Famílias com crianças, bebês, carrinhos e múltiplas malas',
+      'Casais buscando conforto, privacidade e pontualidade desde o pouso',
+      'Executivos e palestrantes com agenda comprometida na Serra Gaúcha',
+      'Grupos de até 6 passageiros que preferem valor fechado sem surpresas',
     ],
-    relatedCitySlugs: ['porto-alegre', 'caxias-do-sul', 'gramado', 'canela', 'nova-petropolis'],
+    relatedCitySlugs: [
+      'porto-alegre',
+      'caxias-do-sul',
+      'gramado',
+      'canela',
+      'nova-petropolis',
+      'bento-goncalves',
+      'garibaldi',
+      'carlos-barbosa',
+      'farroupilha',
+      'antonio-prado',
+      'cambara-do-sul',
+    ],
     faqs: [
       {
         question: 'Se meu voo atrasar em Porto Alegre ou Caxias do Sul, pago taxa de espera?',
@@ -67,12 +109,17 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
       {
         question: 'Qual a diferença entre transfer privativo e transfer compartilhado?',
         answer:
-          'No transfer privativo da Transportes Feiten o veículo é 100% seu: saída imediata após pegar as malas, roteiro direto para seu hotel e total flexibilidade para paradas rápidas.',
+          'No transfer privativo da Transportes Feiten o veículo é 100% exclusivo para você e seus acompanhantes: saída imediata após retirar as malas, sem espera por outros passageiros e sem paradas em outros hotéis. A empresa não realiza transfers compartilhados.',
       },
       {
         question: 'Vocês atendem voos de madrugada?',
         answer:
-          'Sim. Embora o atendimento comercial opere das 05:00 às 23:00, realizamos recepções e embarques em voos de madrugada mediante agendamento prévio.',
+          'Sim. O atendimento comercial humano funciona das 05:00 às 23:00 diariamente, e a operação aeroportuária funciona 24 horas mediante agendamento prévio.',
+      },
+      {
+        question: 'Como funciona a solicitação de cadeirinha infantil?',
+        answer:
+          'Basta informar a idade da criança na cotação (bebê-conforto de 0 a 1 ano, cadeirinha de 1 a 4 anos ou booster de 4 a 10 anos). O equipamento higienizado a vapor vai instalado sem custo extra.',
       },
     ],
     defaultOrigin: 'Aeroporto de Porto Alegre (POA)',
@@ -81,9 +128,9 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
   {
     id: 'tour-vinhedos',
     slug: 'tour-vale-dos-vinhedos',
-    seoTitle: 'Tour Vale dos Vinhedos Privativo saindo de Gramado | Transportes Feiten',
+    seoTitle: 'Tour Vale dos Vinhedos Privativo saindo de Gramado | Feiten',
     seoDescription:
-      'Passeio privativo para Bento Gonçalves e Vale dos Vinhedos saindo de Gramado e Canela. Visite vinícolas como Miolo e Casa Valduga sem dirigir após degustações.',
+      'Passeio privativo para Bento Gonçalves, Garibaldi e Monte Belo do Sul saindo de Gramado e Canela. Deguste vinhos e espumantes sem se preocupar com dirigir.',
     h1: 'Tour Vale dos Vinhedos Privativo saindo de Gramado e Canela',
     eyebrow: 'Bento Gonçalves • Garibaldi • Monte Belo do Sul',
     lead: 'Deguste os melhores vinhos e espumantes do Brasil com tranquilidade absoluta. Motorista executivo exclusivo o dia inteiro, sem pressa e sem preocupação com a lei seca.',
@@ -94,45 +141,49 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
       'Transfer Gramado para Bento Gonçalves e Maria Fumaça',
     ],
     overviewParagraphs: [
-      'O Vale dos Vinhedos concentra as vinícolas mais premiadas da América do Sul, mas dirigir pelas sinuosas estradas entre Bento Gonçalves e Garibaldi após degustações não é seguro nem prazeroso.',
-      'Com o Tour Privativo da Transportes Feiten, você define o ritmo do dia: pode combinar grandes casas históricas como Casa Valduga, Miolo e Peterlongo com cantinas familiares boutique e almoço típico italiano em cantinas coloniais ou nos Caminhos de Pedra.',
+      'O Vale dos Vinhedos concentra as vinícolas mais premiadas da América do Sul, mas dirigir pelas sinuosas estradas entre Bento Gonçalves, Garibaldi e Monte Belo do Sul após degustações não é seguro nem prazeroso.',
+      'Com o Tour Privativo da Transportes Feiten, você define o ritmo do dia: pode combinar grandes casas históricas com cantinas familiares boutique e almoço típico italiano em cantinas coloniais ou nos Caminhos de Pedra.',
       'Nosso motorista aguarda em cada parada, auxilia na organização das caixas de vinho adquiridas e cuida de todo o trajeto de ida e volta até o seu hotel em Gramado ou Canela.',
     ],
     howItWorks: [
       {
         step: '01',
         title: 'Personalização do Roteiro',
-        detail: 'Ajudamos a alinhar os horários das degustações e almoço conforme o perfil do grupo (vinhos tintos, espumantes ou turismo cultural).',
+        detail:
+          'Alinhamos os horários das degustações e almoço conforme o perfil do grupo (vinhos tintos, espumantes ou turismo cultural).',
       },
       {
         step: '02',
         title: 'Saída Confortável do Hotel',
-        detail: 'Buscamos você diretamente na sua hospedagem em Gramado ou Canela pela manhã, no horário combinado.',
+        detail:
+          'Buscamos você diretamente na sua hospedagem em Gramado ou Canela pela manhã, no horário combinado.',
       },
       {
         step: '03',
         title: 'Visitas sem Correria',
-        detail: 'Aproveite cada vinícola e ponto turístico pelo tempo que desejar, sem depender de horários rígidos de ônibus.',
+        detail:
+          'Aproveite cada vinícola e ponto turístico pelo tempo que desejar, sem depender de horários rígidos de ônibus coletivos.',
       },
       {
         step: '04',
         title: 'Retorno Seguro à Hospedagem',
-        detail: 'Volte descansando no banco executivo com suas compras acondicionadas com segurança no porta-malas.',
+        detail:
+          'Volte descansando no banco executivo com suas compras acondicionadas com segurança no porta-malas.',
       },
     ],
     includedFeatures: [
       '7h a 9h de passeio privativo com motorista exclusivo',
       'Roteiro 100% personalizável entre vinícolas e atrações',
-      'Sugestões locais de cantinas e restaurantes sem armadilhas turísticas',
+      'Sugestões locais de cantinas e restaurantes regionais',
       'Espaço seguro no porta-malas para compras de vinhos e queijos',
       'Embarque e desembarque direto no hotel em Gramado ou Canela',
     ],
     idealFor: [
-      'Casais e amantes de enoturismo e gastronomia',
+      'Casais e amantes de enoturismo e gastronomia italiana',
       'Grupos de amigos que desejam degustar sem dirigir',
       'Visitantes interessados em Caminhos de Pedra e Maria Fumaça',
     ],
-    relatedCitySlugs: ['bento-goncalves', 'garibaldi', 'carlos-barbosa', 'farroupilha', 'gramado'],
+    relatedCitySlugs: ['bento-goncalves', 'garibaldi', 'carlos-barbosa', 'farroupilha', 'antonio-prado', 'gramado'],
     faqs: [
       {
         question: 'Os ingressos das vinícolas e o almoço estão inclusos no passeio?',
@@ -158,20 +209,20 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
     slug: 'city-tour-gramado-canela',
     seoTitle: 'City Tour Privativo Gramado e Canela | Transportes Feiten',
     seoDescription:
-      'City tour exclusivo em Gramado e Canela com motorista guia local. Visite Lago Negro, Cascata do Caracol, Catedral de Pedra e Rua Coberta no seu próprio ritmo.',
+      'City tour exclusivo em Gramado e Canela com motorista guia local. Visite Lago Negro, Cascata do Caracol, Catedral de Pedra e parques no seu próprio ritmo.',
     h1: 'City Tour Gramado e Canela Exclusivo e Personalizado',
     eyebrow: 'Roteiro Privativo sob Medida • Sem Grupos Desconhecidos',
     lead: 'Conheça os principais cartões-postais de Gramado e Canela sem depender de aplicativos ou filas de excursões. Você escolhe as atrações e o tempo de permanência.',
     searchIntents: [
-      'City tour privativo Gramado e Canela valor',
-      'Motorista particular por hora ou diária em Gramado',
-      'Passeio personalizado para família com crianças em Gramado',
+      'City tour privativo Gramado e Canela personalizado',
+      'Motorista particular por período ou diária em Gramado',
+      'Passeio personalizado para família com crianças em Gramado e Canela',
       'Roteiro Lago Negro, Cascata do Caracol e Bondinhos Aéreos',
     ],
     overviewParagraphs: [
       'Em períodos de alta temporada — como inverno, Natal Luz e feriados — estacionar perto das principais atrações de Gramado e Canela pode consumir horas preciosas da sua viagem.',
       'Com nosso City Tour Privativo, o motorista deixa sua família bem na entrada de cada parque ou atração (como Lago Negro, Mini Mundo, Skyglass, Parque do Caracol ou Bondinhos Aéreos) e aguarda o horário combinado para seguir para a próxima parada.',
-      'Você decide o que quer visitar, onde almoçar e quando voltar ao hotel — ideal para quem viaja com crianças pequenas, idosos ou busca conforto premium.',
+      'Você decide o que quer visitar, onde almoçar e quando voltar ao hotel — ideal para quem viaja com crianças pequenas, idosos ou busca conforto executivo.',
     ],
     howItWorks: [
       {
@@ -197,7 +248,7 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
     ],
     includedFeatures: [
       'Motorista local com dicas reais de gastronomia e horários',
-      'Opções de 4h (meio período) ou 8h (dia completo)',
+      'Opções flexíveis de meio período ou dia completo',
       'Cadeirinhas infantis e espaço para carrinhos de bebê no carro',
       'Climatização impecável contra frio intenso ou calor',
       'Paradas estratégicas para fotos em mirantes e pórticos',
@@ -226,19 +277,19 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
   {
     id: 'tour-canions',
     slug: 'tour-canions-cambara-do-sul',
-    seoTitle: 'Tour Cânions Cambará do Sul Privativo | Itaimbezinho e Fortaleza',
+    seoTitle: 'Tour Cânions Cambará do Sul Privativo | Transportes Feiten',
     seoDescription:
-      'Passeio privativo saindo de Gramado e Canela para os Cânions Itaimbezinho e Fortaleza em Cambará do Sul. Condução segura em estradas de acesso com motorista experiente.',
+      'Passeio privativo saindo de Gramado e Canela para os Cânions Itaimbezinho e Fortaleza em Cambará do Sul. Condução segura pelos Campos de Cima da Serra.',
     h1: 'Tour Privativo aos Cânions de Cambará do Sul',
     eyebrow: 'Cânion Itaimbezinho & Cânion Fortaleza • Serra Geral',
-    lead: 'Explore os maiores cânions da América Latina com conforto, segurança técnica nas estradas serranas e acompanhamento das condições climáticas em tempo real.',
+    lead: 'Explore os maiores cânions da América Latina com conforto, segurança técnica nas estradas serranas e acompanhamento das condições climáticas.',
     searchIntents: [
       'Passeio privativo Cânion Itaimbezinho saindo de Gramado',
-      'Transfer Gramado para Cambará do Sul valor',
+      'Transfer Gramado e Canela para Cambará do Sul',
       'Tour Cânion Fortaleza com motorista particular',
     ],
     overviewParagraphs: [
-      'Localizada nos Campos de Cima da Serra, Cambará do Sul abriga os impressionantes cânions Itaimbezinho e Fortaleza, com paredões verticais de até 900 metros de profundidade.',
+      'Localizada nos Campos de Cima da Serra, Cambará do Sul abriga os impressionantes cânions Itaimbezinho e Fortaleza, com paredões verticais grandiosos e mirantes de tirar o fôlego.',
       'O trajeto a partir de Gramado e Canela envolve trechos de estrada sinuosa, variação rápida de altitude e neblina frequente. Viajar com um condutor experiente que conhece bem a região garante tranquilidade total para você focar apenas na paisagem.',
       'No modelo privativo, você aproveita os mirantes, trilhas leves e pausas gastronômicas no seu ritmo, retornando ao conforto do seu hotel no fim da tarde.',
     ],
@@ -280,7 +331,7 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
       {
         question: 'Quanto tempo dura a viagem de Gramado até Cambará do Sul?',
         answer:
-          'O deslocamento dura em média 2 horas por trecho. O passeio completo costuma durar de 9 a 10 horas considerando o tempo de trilhas e almoço.',
+          'O deslocamento dura em média 2 horas por trecho (cerca de 112 km). O passeio completo costuma durar de 9 a 10 horas considerando o tempo de trilhas e almoço.',
       },
       {
         question: 'É possível visitar o Itaimbezinho e o Fortaleza no mesmo dia?',
@@ -294,7 +345,7 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
   {
     id: 'transporte-eventos',
     slug: 'transporte-eventos-casamentos',
-    seoTitle: 'Transporte Executivo para Eventos e Casamentos em Gramado e Canela',
+    seoTitle: 'Transporte Executivo para Eventos e Casamentos | Feiten',
     seoDescription:
       'Logística executiva privativa para casamentos, congressos na Expogramado, Serra Park e eventos corporativos na Serra Gaúcha. Pontualidade e nota fiscal.',
     h1: 'Transporte Executivo para Eventos, Congressos e Casamentos',
@@ -308,7 +359,7 @@ export const SERVICE_PAGES: ServicePageDetail[] = [
     overviewParagraphs: [
       'Eventos corporativos e casamentos na Serra Gaúcha exigem precisão cronológica. Um atraso na recepção do aeroporto ou no traslado até o local da cerimônia compromete toda a programação.',
       'A Transportes Feiten oferece gestão dedicada de horários para congressos no Serra Park e Expogramado, jantares de diretoria, além de transporte exclusivo para noivos, padrinhos e familiares em destination weddings em Gramado, Canela e vinícolas de Bento Gonçalves.',
-      'Emitimos nota fiscal e organizamos planilhas de embarque sob medida para agências de eventos, cerimonialistas e departamentos de viagens corporativas.',
+      'Emitimos nota fiscal e organizamos cronogramas de embarque sob medida para agências de eventos, cerimonialistas e departamentos de viagens corporativas.',
     ],
     howItWorks: [
       {

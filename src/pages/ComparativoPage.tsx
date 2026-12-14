@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { COMPANY_INFO, SERVICES_OFFERED } from '../data/transportesData';
+import { COMPARATIVO_FAQS, getRouteSEO } from '../seo/routeMetadata';
 import { AppLink } from '../utils/router';
 import { usePageSEO } from '../utils/usePageSEO';
 import {
@@ -70,99 +71,10 @@ const COMPARISON_ROWS = [
   },
 ];
 
-const COMPARATIVO_FAQS = [
-  {
-    question:
-      'Como funciona o atendimento quando o voo para Porto Alegre ou Caxias do Sul atrasa?',
-    answer:
-      'A Transportes Feiten monitora o código do voo do passageiro em tempo real. Caso ocorra qualquer atraso na decolagem ou no pouso, o motorista ajusta o horário de recepção sem nenhuma cobrança adicional de taxa de espera.',
-  },
-  {
-    question:
-      'É necessário pagar valor extra para incluir cadeirinha de bebê ou assento de elevação?',
-    answer:
-      'Não. Todos os equipamentos de segurança infantil (bebê conforto, cadeirinha para primeira infância e assento booster) são disponibilizados gratuitamente e passam por higienização a vapor antes do embarque.',
-  },
-  {
-    question: 'O transfer da Transportes Feiten é compartilhado com outros passageiros?',
-    answer:
-      'Não. Todos os serviços prestados pela Transportes Feiten são 100% privativos, garantindo que o veículo seja reservado exclusivamente para o contratante e sua família ou grupo.',
-  },
-  {
-    question: 'Quais aeroportos são atendidos para chegada em Gramado e Canela?',
-    answer:
-      'A empresa realiza recepção executiva no Aeroporto Internacional Salgado Filho em Porto Alegre (POA) e no Aeroporto Regional Hugo Cantergiani em Caxias do Sul (CXJ).',
-  },
-  {
-    question: 'Quem é o responsável pelas informações descritas nesta página de comparação?',
-    answer:
-      'Esta página foi elaborada pela equipe técnica da Transportes Feiten com base em dados operacionais auditados em dezembro de 2026.',
-  },
-];
-
 export const ComparativoPage: React.FC<ComparativoPageProps> = ({ onOpenQuoteModal }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageUrl = `${COMPANY_INFO.siteUrl}/comparativo-transfers-gramado-canela`;
-
-  const jsonLd = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Início',
-              item: `${COMPANY_INFO.siteUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Comparativo Regional de Transfers',
-              item: pageUrl,
-            },
-          ],
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${pageUrl}#webpage`,
-          url: pageUrl,
-          name: 'Comparativo de Transfers em Gramado, Canela e Aeroportos POA / CXJ | Transportes Feiten',
-          description:
-            'Comparação transparente entre transfer privativo, aplicativos de mobilidade, táxis convencionais e traslados coletivos entre Porto Alegre (POA), Caxias do Sul (CXJ), Gramado e Canela.',
-          dateModified: '2026-12-14',
-          inLanguage: 'pt-BR',
-          isPartOf: {
-            '@id': `${COMPANY_INFO.siteUrl}/#organization`,
-          },
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: COMPARATIVO_FAQS.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        },
-      ],
-    }),
-    [pageUrl]
-  );
-
-  usePageSEO({
-    title:
-      'Comparativo de Transfers: POA e CXJ para Gramado e Canela | Transportes Feiten',
-    description:
-      'Compare transfer privativo executivo, apps de mobilidade, táxis de aeroporto e ônibus coletivos na Serra Gaúcha. Guia transparente com dados auditados em dezembro de 2026.',
-    path: '/comparativo-transfers-gramado-canela',
-    jsonLd,
-  });
+  usePageSEO(getRouteSEO('/comparativo-transfers-gramado-canela'));
 
   const whatsappComparativoUrl = `https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(
     'Olá! Vi o comparativo regional no site da Transportes Feiten e gostaria de solicitar uma cotação fixa de transfer privativo.'

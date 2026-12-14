@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   COMPANY_INFO,
   COVERAGE_CITIES,
   SERVICES_OFFERED,
 } from '../data/transportesData';
 import { getCityPageBySlug } from '../data/cityPagesData';
+import { getRouteSEO } from '../seo/routeMetadata';
 import { AppLink } from '../utils/router';
 import { usePageSEO } from '../utils/usePageSEO';
+import { NotFoundPage } from './NotFoundPage';
 import {
-  ArrowLeft,
   ArrowRight,
+  Baby,
   Building2,
   Calculator,
   CheckCircle2,
@@ -22,8 +24,10 @@ import {
   Milestone,
   Navigation,
   Plane,
+  ShieldCheck,
   Sparkles,
   Star,
+  Users,
 } from 'lucide-react';
 
 interface CityDetailPageProps {
@@ -36,100 +40,20 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
 
   const citySummary = COVERAGE_CITIES.find((c) => c.slug === slug);
   const detail = getCityPageBySlug(slug);
+  const routeSeo = detail ? getRouteSEO(`/cidades/${detail.slug}`) : undefined;
 
-  const jsonLd = useMemo(() => {
-    if (!detail || !citySummary) return undefined;
-    const pageUrl = `${COMPANY_INFO.siteUrl}/cidades/${detail.slug}`;
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Início',
-              item: `${COMPANY_INFO.siteUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Cidades Atendidas',
-              item: `${COMPANY_INFO.siteUrl}/#cobertura`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: citySummary.name,
-              item: pageUrl,
-            },
-          ],
-        },
-        {
-          '@type': 'TaxiService',
-          '@id': `${pageUrl}#service`,
-          name: `Transfer Executivo em ${citySummary.name} - Transportes Feiten`,
-          description: detail.seoDescription,
-          url: pageUrl,
-          areaServed: {
-            '@type': 'City',
-            name: citySummary.name,
-          },
-          provider: {
-            '@id': `${COMPANY_INFO.siteUrl}/#organization`,
-          },
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: detail.faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        },
-      ],
-    };
-  }, [detail, citySummary]);
-
-  usePageSEO(
-    detail
-      ? {
-          title: detail.seoTitle,
-          description: detail.seoDescription,
-          path: `/cidades/${detail.slug}`,
-          jsonLd,
-        }
-      : undefined
-  );
+  usePageSEO(routeSeo);
 
   if (!detail || !citySummary) {
-    return (
-      <section className="py-24 px-4 max-w-4xl mx-auto text-center">
-        <h1 className="font-display text-3xl font-bold text-white mb-4">
-          Cidade não encontrada
-        </h1>
-        <p className="text-zinc-400 mb-8">
-          Veja todas as 11 cidades e aeroportos atendidos pela Transportes Feiten na Serra Gaúcha.
-        </p>
-        <AppLink
-          to="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D4AF37] text-black font-bold text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para a Página Inicial</span>
-        </AppLink>
-      </section>
-    );
+    return <NotFoundPage />;
   }
 
   const recommendedServices = SERVICES_OFFERED.filter((s) =>
     detail.recommendedServiceSlugs.includes(s.slug)
   );
-  const otherCities = COVERAGE_CITIES.filter((c) => c.slug !== detail.slug);
+  const contextualRelatedCities = COVERAGE_CITIES.filter((c) =>
+    detail.relatedCitySlugs.includes(c.slug)
+  );
   const whatsappCityUrl = `https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent(
     `Olá! Gostaria de solicitar uma cotação de transfer executivo para *${citySummary.name}* com a Transportes Feiten.`
   )}`;
@@ -142,7 +66,10 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-8"
+          >
             <AppLink to="/" className="hover:text-[#FCF6BA] transition-colors">
               Início
             </AppLink>
@@ -221,6 +148,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
                 </a>
 
                 <button
+                  type="button"
                   onClick={() =>
                     onOpenQuoteModal({
                       origin: detail.defaultOrigin,
@@ -244,7 +172,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
                   <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  5.0
+                  5.0 Google
                 </span>
               </div>
 
@@ -272,14 +200,81 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
 
       {/* Main Content Body */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-        {/* Search-Intent Direct Answers */}
+        {/* 1. Editorial Context + Transfer Modalities & Client Profiles */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+              Apresentação e Logística Regional
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              Como Funciona o Transporte Privativo para {citySummary.name}
+            </h2>
+            {detail.editorialParagraphs.map((paragraph, idx) => (
+              <p key={idx} className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
+
+            <div className="pt-2 flex flex-wrap gap-3 text-xs">
+              <AppLink
+                to="/servicos/transfer-aeroporto"
+                className="inline-flex items-center gap-1.5 text-[#FCF6BA] hover:underline font-semibold"
+              >
+                <span>Ver detalhes do Transfer Aeroporto POA / CXJ</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </AppLink>
+              <span className="text-zinc-600">•</span>
+              <AppLink
+                to="/comparativo-transfers-gramado-canela"
+                className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#FCF6BA] hover:underline"
+              >
+                <span>Comparar transfer privativo vs. apps e ônibus</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </AppLink>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-5">
+            <div className="luxury-card rounded-2xl p-6 bg-[#141417]">
+              <h3 className="font-display text-lg font-bold text-white mb-3 flex items-center gap-2">
+                <Navigation className="w-4 h-4 text-[#D4AF37]" />
+                <span>Deslocamentos e Conexões Atendidas</span>
+              </h3>
+              <ul className="space-y-2.5">
+                {detail.transferTypes.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
+                    <CheckCircle2 className="w-4 h-4 text-[#25D366] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="luxury-card rounded-2xl p-6 bg-[#141417]">
+              <h3 className="font-display text-lg font-bold text-white mb-3 flex items-center gap-2">
+                <Users className="w-4 h-4 text-[#D4AF37]" />
+                <span>Perfis de Viajantes Atendidos</span>
+              </h3>
+              <ul className="space-y-2.5">
+                {detail.clientProfiles.map((profile, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
+                    <Sparkles className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                    <span>{profile}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Search-Intent Direct Answers */}
         <div>
           <div className="mb-8">
             <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
               Respostas Diretas para sua Pesquisa
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-              Tudo o que Você Precisa Saber sobre Transfer em {citySummary.name}
+              Dúvidas Comuns Sobre Transfer e Passeios em {citySummary.name}
             </h2>
           </div>
 
@@ -305,7 +300,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
           </div>
         </div>
 
-        {/* Boarding Points & Attractions */}
+        {/* 3. Boarding Points & Attractions */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="luxury-card rounded-2xl p-6 sm:p-7 bg-[#141417]">
             <h2 className="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
@@ -338,7 +333,44 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
           </div>
         </div>
 
-        {/* Recommended Services (Internal Links to /servicos/*) */}
+        {/* 4. Verified Differentials Strip */}
+        <div className="luxury-card rounded-2xl p-6 sm:p-8 bg-[#121215] border-[#D4AF37]/30">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-white mb-5">
+            Diferenciais Inclusos em Todos os Trajetos para {citySummary.name}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+            <div className="p-4 rounded-xl bg-[#0D0D0D] border border-zinc-800">
+              <Baby className="w-5 h-5 text-[#25D366] mb-2" />
+              <div className="font-bold text-white mb-1">Cadeirinhas Gratuitas</div>
+              <p className="text-zinc-400">
+                Bebê-conforto, cadeirinha e booster higienizados a vapor sem taxa extra.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#0D0D0D] border border-zinc-800">
+              <Clock className="w-5 h-5 text-[#D4AF37] mb-2" />
+              <div className="font-bold text-white mb-1">Voo Monitorado</div>
+              <p className="text-zinc-400">
+                Rastreamento em tempo real nos aeroportos POA e CXJ sem cobrança por atraso.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#0D0D0D] border border-zinc-800">
+              <ShieldCheck className="w-5 h-5 text-[#25D366] mb-2" />
+              <div className="font-bold text-white mb-1">100% Privativo e APP</div>
+              <p className="text-zinc-400">
+                Veículo exclusivo (nunca compartilhado) com Seguro Total de Passageiros.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-[#0D0D0D] border border-zinc-800">
+              <Star className="w-5 h-5 text-amber-400 mb-2" />
+              <div className="font-bold text-white mb-1">Operação desde 2023</div>
+              <p className="text-zinc-400">
+                Sede em Canela, atendimento diário das 05h às 23h e nota 5.0 no Google.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. Recommended Services (Internal Links to /servicos/*) */}
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
             Serviços Mais Contratados para {citySummary.name}
@@ -365,7 +397,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
                   </p>
                 </div>
                 <div className="pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#FCF6BA]">
-                  <span>Ver página do serviço</span>
+                  <span>Ver página de {srv.title}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </AppLink>
@@ -373,7 +405,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
           </div>
         </div>
 
-        {/* City-Specific FAQs */}
+        {/* 6. City-Specific FAQs */}
         <div className="max-w-4xl">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-6">
             Perguntas Frequentes sobre Transporte em {citySummary.name}
@@ -391,6 +423,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full px-5 py-4 flex items-center justify-between text-left gap-4"
                   >
@@ -414,16 +447,16 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
           </div>
         </div>
 
-        {/* Internal Links to All Other Cities */}
+        {/* 7. Contextual Internal Links to Related Destinations */}
         <div className="pt-8 border-t border-zinc-900">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-white mb-2">
-            Outras Cidades e Aeroportos Atendidos na Serra Gaúcha
+            Destinos e Aeroportos Conectados a {citySummary.name}
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 mb-6">
-            Navegue pelas páginas de todos os destinos cobertos pela Transportes Feiten:
+            Explore rotas integradas entre {citySummary.name} e os principais pontos da Serra Gaúcha e aeroportos:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-            {otherCities.map((c) => (
+            {contextualRelatedCities.map((c) => (
               <AppLink
                 key={c.id}
                 to={`/cidades/${c.slug}`}
@@ -431,7 +464,7 @@ export const CityDetailPage: React.FC<CityDetailPageProps> = ({ slug, onOpenQuot
               >
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-white group-hover:text-[#FCF6BA] truncate">
-                    {c.name}
+                    Transfer {c.name}
                   </div>
                   <div className="text-[11px] text-zinc-400 truncate">{c.highlight}</div>
                 </div>

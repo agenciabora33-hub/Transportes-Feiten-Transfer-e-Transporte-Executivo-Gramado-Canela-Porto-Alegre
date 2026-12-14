@@ -89,6 +89,9 @@ export interface ServicePageDetail {
   lead: string;
   searchIntents: string[];
   overviewParagraphs: string[];
+  transferModalities?: { title: string; description: string }[];
+  confirmedRegionsSummary?: string;
+  quoteStepsSummary?: string;
   howItWorks: { step: string; title: string; detail: string }[];
   includedFeatures: string[];
   idealFor: string[];
@@ -106,6 +109,9 @@ export interface CityPageDetail {
   h1: string;
   eyebrow: string;
   lead: string;
+  editorialParagraphs: string[];
+  transferTypes: string[];
+  clientProfiles: string[];
   searchIntentAnswers: {
     intentQuestion: string;
     badge: string;
@@ -114,7 +120,9 @@ export interface CityPageDetail {
   boardingPoints: string[];
   attractionsAndTips: string[];
   recommendedServiceSlugs: string[];
+  relatedCitySlugs: string[];
   faqs: { question: string; answer: string }[];
   defaultOrigin: string;
   defaultDestination: string;
 }
+

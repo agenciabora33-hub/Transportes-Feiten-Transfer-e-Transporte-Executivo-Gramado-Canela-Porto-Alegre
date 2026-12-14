@@ -75,17 +75,18 @@ export const Footer: React.FC = () => {
                 Perfil Oficial no Google:
               </span>
               <a
-                href="https://profile.google.com/@example"
+                href={COMPANY_INFO.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Find us on Google Search"
+                aria-label="Perfil Oficial da Transportes Feiten no Google"
                 className="inline-block transition-transform hover:scale-105 active:scale-95 duration-200"
               >
                 <img
                   src="/path/to/google-search-badge.svg"
-                  alt="Google Search"
+                  alt="Perfil da Transportes Feiten no Google"
                   width={224}
                   height={40}
+                  loading="lazy"
                   className="h-10 w-auto rounded-full shadow-md"
                 />
               </a>

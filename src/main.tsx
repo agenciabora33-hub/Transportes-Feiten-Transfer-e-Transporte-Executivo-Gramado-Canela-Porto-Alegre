@@ -1,13 +1,20 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
-import {RouterProvider} from './utils/router';
+import { RouterProvider } from './utils/router';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!;
+const appTree = (
   <StrictMode>
     <RouterProvider>
       <App />
     </RouterProvider>
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (rootEl.firstElementChild !== null) {
+  hydrateRoot(rootEl, appTree);
+} else {
+  createRoot(rootEl).render(appTree);
+}

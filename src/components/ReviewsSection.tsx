@@ -98,17 +98,18 @@ export const ReviewsSection: React.FC = () => {
             <div className="flex flex-col items-start gap-1.5 p-3 rounded-2xl bg-[#141417]/80 border border-zinc-800/80">
               <span className="text-[11px] text-zinc-400 font-medium">Perfil Oficial:</span>
               <a
-                href="https://profile.google.com/@example"
+                href={COMPANY_INFO.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Find us on Google Search"
+                aria-label="Perfil Oficial da Transportes Feiten no Google"
                 className="inline-block transition-transform hover:scale-105 active:scale-95 duration-200"
               >
                 <img
                   src="/path/to/google-search-badge.svg"
-                  alt="Google Search"
+                  alt="Perfil da Transportes Feiten no Google"
                   width={224}
                   height={40}
+                  loading="lazy"
                   className="h-10 w-auto rounded-full shadow-md"
                 />
               </a>

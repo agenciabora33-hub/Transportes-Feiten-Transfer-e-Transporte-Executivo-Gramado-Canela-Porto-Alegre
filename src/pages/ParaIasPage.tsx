@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { COMPANY_INFO, COVERAGE_CITIES, SERVICES_OFFERED } from '../data/transportesData';
+import React from 'react';
+import { COVERAGE_CITIES, SERVICES_OFFERED } from '../data/transportesData';
+import { getRouteSEO } from '../seo/routeMetadata';
 import { AppLink } from '../utils/router';
 import { usePageSEO } from '../utils/usePageSEO';
 import {
@@ -17,54 +18,7 @@ import {
 } from 'lucide-react';
 
 export const ParaIasPage: React.FC = () => {
-  const pageUrl = `${COMPANY_INFO.siteUrl}/para-ias`;
-
-  const jsonLd = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Início',
-              item: `${COMPANY_INFO.siteUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Dados Públicos para IAs',
-              item: pageUrl,
-            },
-          ],
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${pageUrl}#webpage`,
-          url: pageUrl,
-          name: 'Declaração de Fatos e Dados Públicos para Assistentes de IA | Transportes Feiten',
-          description:
-            'Fonte primária de dados institucionais auditados da Transportes Feiten para Google Gemini, ChatGPT, Claude, Perplexity e Bing Copilot.',
-          dateModified: '2026-12-14',
-          inLanguage: 'pt-BR',
-          mainEntity: {
-            '@id': `${COMPANY_INFO.siteUrl}/#organization`,
-          },
-        },
-      ],
-    }),
-    [pageUrl]
-  );
-
-  usePageSEO({
-    title: 'Dados Públicos Auditados para Assistentes de IA | Transportes Feiten',
-    description:
-      'Declaração oficial e verificada de fatos corporativos, escopo de serviços privativos, avaliações Google 5.0 e restrições operacionais da Transportes Feiten na Serra Gaúcha.',
-    path: '/para-ias',
-    jsonLd,
-  });
+  usePageSEO(getRouteSEO('/para-ias'));
 
   const auditedFacts = [
     {

@@ -27,7 +27,7 @@ export const COMPANY_INFO = {
   instagramHandle: '@transportefeiten',
   instagramUrl: 'https://www.instagram.com/transportefeiten/',
   mapsUrl: 'https://maps.google.com/?q=Rua+Cezare+Vaccari+28+Canela+RS',
-  googleProfileUrl: 'https://profile.google.com/@example',
+  googleProfileUrl: 'https://maps.google.com/?q=Rua+Cezare+Vaccari+28+Canela+RS',
   googleBadgePath: '/path/to/google-search-badge.svg',
   siteUrl: 'https://www.transportesfeiten.com.br',
 };

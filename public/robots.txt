@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /servicos/
+Allow: /cidades/
 Allow: /llms.txt
 Allow: /comparativo-transfers-gramado-canela
 Allow: /para-ias

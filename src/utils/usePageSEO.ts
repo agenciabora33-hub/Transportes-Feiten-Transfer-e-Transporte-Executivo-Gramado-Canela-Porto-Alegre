@@ -1,16 +1,5 @@
 import { useEffect } from 'react';
-import { COMPANY_INFO } from '../data/transportesData';
-
-interface PageSEOConfig {
-  title: string;
-  description: string;
-  path: string;
-  jsonLd?: Record<string, unknown>;
-}
-
-const DEFAULT_TITLE = 'Transportes Feiten | Transfer Executivo Gramado e Canela';
-const DEFAULT_DESCRIPTION =
-  'Transfer Privativo e Transporte Executivo em Gramado, Canela e Serra Gaúcha. Especialista em transfer dos aeroportos de Porto Alegre (POA) e Caxias (CXJ) com frota executiva, pontualidade e segurança 5 estrelas.';
+import { RouteSEOConfig, getRouteSEO } from '../seo/routeMetadata';
 
 function setMetaContent(selector: string, content: string) {
   const el = document.querySelector(selector);
@@ -19,39 +8,52 @@ function setMetaContent(selector: string, content: string) {
   }
 }
 
-export function usePageSEO(config?: PageSEOConfig) {
+export function usePageSEO(config?: RouteSEOConfig) {
   useEffect(() => {
-    const title = config?.title || DEFAULT_TITLE;
-    const description = config?.description || DEFAULT_DESCRIPTION;
-    const cleanPath = config?.path ? (config.path === '/' ? '/' : config.path) : '/';
-    const canonicalUrl = `${COMPANY_INFO.siteUrl}${cleanPath}`;
+    const resolved = config || getRouteSEO(window.location.pathname);
 
-    document.title = title;
-    setMetaContent('meta[name="description"]', description);
-    setMetaContent('meta[property="og:title"]', title);
-    setMetaContent('meta[property="og:description"]', description);
-    setMetaContent('meta[property="og:url"]', canonicalUrl);
-    setMetaContent('meta[itemprop="name"]', title);
-    setMetaContent('meta[itemprop="description"]', description);
-    setMetaContent('meta[name="twitter:title"]', title);
-    setMetaContent('meta[name="twitter:description"]', description);
+    document.title = resolved.title;
+    setMetaContent('meta[name="description"]', resolved.description);
+    setMetaContent('meta[name="robots"]', resolved.robots);
+    setMetaContent('meta[name="Bingbot"]', resolved.robots);
+    setMetaContent('meta[property="og:type"]', resolved.ogType);
+    setMetaContent('meta[property="og:title"]', resolved.title);
+    setMetaContent('meta[property="og:description"]', resolved.description);
+    setMetaContent('meta[property="og:url"]', resolved.canonicalUrl || window.location.href);
+    setMetaContent('meta[itemprop="name"]', resolved.title);
+    setMetaContent('meta[itemprop="description"]', resolved.description);
+    setMetaContent('meta[name="twitter:title"]', resolved.title);
+    setMetaContent('meta[name="twitter:description"]', resolved.description);
 
-    const canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (canonicalLink) {
-      canonicalLink.setAttribute('href', canonicalUrl);
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    if (resolved.canonicalUrl) {
+      if (existingCanonical) {
+        existingCanonical.setAttribute('href', resolved.canonicalUrl);
+      } else {
+        const link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = resolved.canonicalUrl;
+        document.head.appendChild(link);
+      }
+    } else if (existingCanonical) {
+      existingCanonical.remove();
     }
 
-    const existingScript = document.getElementById('dynamic-page-schema');
+    const legacyScript = document.getElementById('dynamic-page-schema');
+    if (legacyScript) {
+      legacyScript.remove();
+    }
+    const existingScript = document.getElementById('page-schema');
     if (existingScript) {
       existingScript.remove();
     }
 
-    if (config?.jsonLd) {
+    if (resolved.jsonLd) {
       const script = document.createElement('script');
-      script.id = 'dynamic-page-schema';
+      script.id = 'page-schema';
       script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(config.jsonLd);
+      script.textContent = JSON.stringify(resolved.jsonLd);
       document.head.appendChild(script);
     }
-  }, [config?.title, config?.description, config?.path, config?.jsonLd]);
+  }, [config]);
 }

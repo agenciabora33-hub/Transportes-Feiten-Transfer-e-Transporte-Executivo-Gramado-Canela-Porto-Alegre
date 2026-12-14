@@ -15,11 +15,13 @@ import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { CityDetailPage } from './pages/CityDetailPage';
 import { ComparativoPage } from './pages/ComparativoPage';
 import { ParaIasPage } from './pages/ParaIasPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { useRouter } from './utils/router';
 import { usePageSEO } from './utils/usePageSEO';
+import { getRouteSEO } from './seo/routeMetadata';
 
 const HomeContent: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQuoteModal }) => {
-  usePageSEO();
+  usePageSEO(getRouteSEO('/'));
 
   return (
     <>
@@ -67,11 +69,12 @@ export default function App() {
     setIsQuoteModalOpen(false);
   };
 
+  const isHome = pathname === '/';
   const serviceSlug = pathname.startsWith('/servicos/')
-    ? pathname.replace('/servicos/', '')
+    ? pathname.slice('/servicos/'.length)
     : null;
   const citySlug = pathname.startsWith('/cidades/')
-    ? pathname.replace('/cidades/', '')
+    ? pathname.slice('/cidades/'.length)
     : null;
   const isComparativoPage = pathname === '/comparativo-transfers-gramado-canela';
   const isParaIasPage = pathname === '/para-ias';
@@ -83,7 +86,9 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-grow">
-        {isComparativoPage ? (
+        {isHome ? (
+          <HomeContent onOpenQuoteModal={() => handleOpenQuoteModal()} />
+        ) : isComparativoPage ? (
           <ComparativoPage onOpenQuoteModal={handleOpenQuoteModal} />
         ) : isParaIasPage ? (
           <ParaIasPage />
@@ -92,7 +97,7 @@ export default function App() {
         ) : citySlug ? (
           <CityDetailPage slug={citySlug} onOpenQuoteModal={handleOpenQuoteModal} />
         ) : (
-          <HomeContent onOpenQuoteModal={() => handleOpenQuoteModal()} />
+          <NotFoundPage />
         )}
       </main>
 

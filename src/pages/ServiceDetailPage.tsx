@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   COMPANY_INFO,
   COVERAGE_CITIES,
@@ -6,10 +6,11 @@ import {
   SERVICES_OFFERED,
 } from '../data/transportesData';
 import { getServicePageBySlug, SERVICE_PAGES } from '../data/servicePagesData';
+import { getRouteSEO } from '../seo/routeMetadata';
 import { AppLink } from '../utils/router';
 import { usePageSEO } from '../utils/usePageSEO';
+import { NotFoundPage } from './NotFoundPage';
 import {
-  ArrowLeft,
   ArrowRight,
   Baby,
   Calculator,
@@ -39,95 +40,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
   const serviceSummary = SERVICES_OFFERED.find((s) => s.slug === slug);
   const detail = getServicePageBySlug(slug);
+  const routeSeo = detail ? getRouteSEO(`/servicos/${detail.slug}`) : undefined;
 
-  const jsonLd = useMemo(() => {
-    if (!detail || !serviceSummary) return undefined;
-    const pageUrl = `${COMPANY_INFO.siteUrl}/servicos/${detail.slug}`;
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Início',
-              item: `${COMPANY_INFO.siteUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Serviços',
-              item: `${COMPANY_INFO.siteUrl}/#servicos`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: serviceSummary.title,
-              item: pageUrl,
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          '@id': `${pageUrl}#service`,
-          name: serviceSummary.title,
-          serviceType: serviceSummary.subtitle,
-          description: detail.seoDescription,
-          url: pageUrl,
-          provider: {
-            '@id': `${COMPANY_INFO.siteUrl}/#organization`,
-          },
-          areaServed: detail.relatedCitySlugs.map((citySlug) => {
-            const c = COVERAGE_CITIES.find((item) => item.slug === citySlug);
-            return c ? c.name : citySlug;
-          }),
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: detail.faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        },
-      ],
-    };
-  }, [detail, serviceSummary]);
-
-  usePageSEO(
-    detail
-      ? {
-          title: detail.seoTitle,
-          description: detail.seoDescription,
-          path: `/servicos/${detail.slug}`,
-          jsonLd,
-        }
-      : undefined
-  );
+  usePageSEO(routeSeo);
 
   if (!detail || !serviceSummary) {
-    return (
-      <section className="py-24 px-4 max-w-4xl mx-auto text-center">
-        <h1 className="font-display text-3xl font-bold text-white mb-4">
-          Serviço não encontrado
-        </h1>
-        <p className="text-zinc-400 mb-8">
-          Confira todos os nossos serviços de transfer executivo e passeios privativos na Serra Gaúcha.
-        </p>
-        <AppLink
-          to="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D4AF37] text-black font-bold text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para a Página Inicial</span>
-        </AppLink>
-      </section>
-    );
+    return <NotFoundPage />;
   }
 
   const relatedCities = COVERAGE_CITIES.filter((c) => detail.relatedCitySlugs.includes(c.slug));
@@ -146,7 +64,10 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-8"
+          >
             <AppLink to="/" className="hover:text-[#FCF6BA] transition-colors">
               Início
             </AppLink>
@@ -221,6 +142,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 </a>
 
                 <button
+                  type="button"
                   onClick={() =>
                     onOpenQuoteModal({
                       origin: detail.defaultOrigin,
@@ -274,13 +196,22 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Como Funciona Este Serviço na Prática
+              O Que É e Como Funciona Este Serviço
             </h2>
             {detail.overviewParagraphs.map((paragraph, i) => (
               <p key={i} className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 {paragraph}
               </p>
             ))}
+
+            {detail.confirmedRegionsSummary && (
+              <div className="p-4 rounded-xl bg-[#141417] border border-zinc-800 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                <strong className="text-[#FCF6BA] block mb-1">
+                  Regiões e Aeroportos Confirmados:
+                </strong>
+                <span>{detail.confirmedRegionsSummary}</span>
+              </div>
+            )}
 
             {/* Search Intents Covered */}
             <div className="pt-4">
@@ -332,11 +263,43 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           </div>
         </div>
 
+        {/* Optional Transfer Modalities Grid (e.g. transfer-aeroporto) */}
+        {detail.transferModalities && detail.transferModalities.length > 0 && (
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+              Modalidades de Transfer Aeroporto Oferecidas
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 mb-6">
+              Todos os formatos operam em veículo privativo exclusivo — não realizamos traslados compartilhados.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {detail.transferModalities.map((mod) => (
+                <div
+                  key={mod.title}
+                  className="luxury-card rounded-2xl p-6 bg-[#141417]"
+                >
+                  <h3 className="font-display text-lg font-bold text-[#FCF6BA] mb-2">
+                    {mod.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {mod.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Step-by-Step Timeline */}
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-6">
-            Passo a Passo do Atendimento
+            Passo a Passo do Orçamento e Atendimento
           </h2>
+          {detail.quoteStepsSummary && (
+            <p className="text-xs sm:text-sm text-zinc-300 max-w-3xl mb-6 leading-relaxed">
+              {detail.quoteStepsSummary}
+            </p>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {detail.howItWorks.map((item) => (
               <div
@@ -377,6 +340,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full px-5 py-4 flex items-center justify-between text-left gap-4"
                   >
@@ -403,7 +367,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         {/* Internal Links: Related Cities */}
         <div className="pt-8 border-t border-zinc-900">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-white mb-2">
-            Principais Cidades Conectadas a Este Serviço
+            Cidades e Aeroportos Atendidos neste Serviço
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 mb-6">
             Explore as páginas detalhadas de cada destino e veja rotas, tempos de viagem e pontos de embarque:
@@ -418,7 +382,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
                 <div>
                   <div className="flex items-center gap-2 text-sm font-bold text-white group-hover:text-[#FCF6BA] transition-colors">
                     <MapPin className="w-4 h-4 text-[#D4AF37]" />
-                    <span>{city.name}</span>
+                    <span>Transfer em {city.name}</span>
                   </div>
                   <div className="text-xs text-zinc-400 mt-1">{city.highlight}</div>
                 </div>
